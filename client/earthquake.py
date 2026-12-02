@@ -66,3 +66,5 @@ def filter_by_keyword(quakes, keyword):
         if keyword.lower() in eq["place"].lower():
             list_with_keyword.append(eq)
     return list_with_keyword
+
+

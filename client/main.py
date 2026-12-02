@@ -14,7 +14,7 @@ def run():
     # Fetch raw earthquake data from the USGS API
     # TODO: Handle errors gracefully if the USGS API is unavailable
     #       (currently the app will crash on network failures)
-    
+
     raw_features = []
     try:
         raw_features = fetch_earthquakes(time_period="day")
@@ -28,17 +28,12 @@ def run():
 
     # TODO: Apply filters (by magnitude, by keyword)
     #       using filter functions from earthquake.py
-    quakes = filter_by_magnitude(quakes, min_mag=3.0)
-    quakes = filter_by_keyword(quakes, keyword="California")
+    # quakes = filter_by_magnitude(quakes, min_mag=3.0)
+    
+    # quakes = filter_by_keyword(quakes, keyword=", CA")
 
     # TODO: Display the results using functions from display.py
-    for eq in quakes:
-        formatted_eq = format_earthquake(eq)
-        display_earthquakes([formatted_eq])
-
-  
-    
-   
+    display_earthquakes(quakes)
 
     # For now, show a sample of the raw data so you can see what you're working with
     """
