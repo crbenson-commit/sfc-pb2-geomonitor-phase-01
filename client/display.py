@@ -11,7 +11,10 @@ def format_earthquake(quake):
         A formatted string for display in the terminal.
         Example: "M 6.2  |  45km NNE of Hualien City, Taiwan  |  2024-04-03 00:58 UTC"
     """
-    pass
+    magnitude = quake.get("magnitude", "N/A")
+    place = quake.get("place", "N/A")
+    time = quake.get("time", "N/A")
+    return f"M {magnitude}  |  {place}  |  {time}"
 
 
 def display_earthquakes(quakes):
@@ -24,4 +27,9 @@ def display_earthquakes(quakes):
     Args:
         quakes: List of parsed earthquake dicts.
     """
-    pass
+    if len(quakes) == 0:
+        print("no results\n")
+    else:
+        print(f"Showing {len(quakes)} results:\n")
+        for quake in quakes:
+            print(format_earthquake(quake))
